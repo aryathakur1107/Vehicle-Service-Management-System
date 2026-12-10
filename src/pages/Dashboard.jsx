@@ -1,3 +1,4 @@
+import './Dashboard.css';
 import { useCallback, useEffect, useState } from 'react';
 import {
   ArrowRight,
@@ -89,7 +90,7 @@ export default function Dashboard() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+    <div className="dashboard-page">
       {/* Quick Actions */}
       <div className="page-toolbar">
         <div className="page-toolbar-text">
