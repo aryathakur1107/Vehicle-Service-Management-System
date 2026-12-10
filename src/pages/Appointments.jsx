@@ -1,3 +1,4 @@
+import './Appointments.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { CalendarClock, Eye, Pencil, Plus, Trash2, Wrench, XCircle } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -409,7 +410,7 @@ export default function Appointments() {
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="appointments-page">
       <div className="page-toolbar">
         <div className="page-toolbar-text">
           <h2>Appointments ({filteredAppointments.length})</h2>
