@@ -1,3 +1,4 @@
+import './Reports.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   CalendarClock,
@@ -157,7 +158,7 @@ export default function Reports() {
   }
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 22 }}>
+    <div className="reports-page">
       <div className="page-toolbar">
         <div className="page-toolbar-text">
           <h2>Reports &amp; Analytics</h2>

@@ -1,0 +1,190 @@
+/* ================================
+   AUTOCARE PRO - REPORTS PAGE
+================================ */
+
+.reports-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Page Toolbar */
+.reports-page .page-toolbar {
+    background: linear-gradient(120deg, #122442, #1e40af);
+    color: #ffffff;
+    border: none;
+    border-radius: 16px;
+    padding: 24px 28px;
+    box-shadow: 0 8px 22px rgba(18, 36, 66, 0.16);
+}
+
+.reports-page .page-toolbar h2 {
+    color: #ffffff;
+    font-size: 23px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.reports-page .page-toolbar p {
+    color: #dbeafe;
+    font-size: 13px;
+}
+
+.reports-page .page-toolbar .btn {
+    background: #ffffff;
+    color: #1e40af;
+    border: none;
+    font-weight: 600;
+    border-radius: 9px;
+    transition: 0.2s ease;
+}
+
+.reports-page .page-toolbar .btn:hover {
+    background: #dbeafe;
+    transform: translateY(-2px);
+}
+
+/* KPI Cards */
+.reports-page .stats-grid {
+    gap: 18px;
+}
+
+.reports-page .stats-grid>* {
+    border-radius: 14px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.reports-page .stats-grid>*:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.09);
+}
+
+/* Charts Layout */
+.reports-page .charts-grid,
+.reports-page .two-col-grid {
+    gap: 20px;
+}
+
+/* Report Cards */
+.reports-page .card {
+    background: #ffffff;
+    border: 1px solid #e5eaf2;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.035);
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.reports-page .card:hover {
+    box-shadow: 0 9px 24px rgba(15, 23, 42, 0.075);
+}
+
+.reports-page .card-header {
+    padding: 19px 22px;
+    border-bottom: 1px solid #edf0f5;
+    background: #ffffff;
+}
+
+.reports-page .card-title {
+    color: #122442;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.reports-page .card-subtitle {
+    color: #64748b;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.reports-page .card-body {
+    padding: 20px 22px;
+}
+
+/* Chart Containers */
+.reports-page .chart-container {
+    width: 100%;
+    height: 300px;
+    min-width: 0;
+}
+
+/* Tables */
+.reports-page .table-scroll {
+    overflow-x: auto;
+    width: 100%;
+}
+
+.reports-page table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.reports-page th {
+    background: #f1f5f9;
+    color: #334155;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 13px 15px;
+    text-align: left;
+}
+
+.reports-page td {
+    color: #475569;
+    font-size: 13px;
+    padding: 14px 15px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.reports-page tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Refresh Animation */
+.reports-page .spin {
+    animation: reports-spin 1s linear infinite;
+}
+
+@keyframes reports-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+
+    .reports-page .charts-grid,
+    .reports-page .two-col-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .reports-page {
+        gap: 16px;
+    }
+
+    .reports-page .page-toolbar {
+        padding: 19px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .reports-page .page-toolbar h2 {
+        font-size: 20px;
+    }
+
+    .reports-page .card-header,
+    .reports-page .card-body {
+        padding: 15px;
+    }
+
+    .reports-page .chart-container {
+        height: 250px;
+    }
+}
