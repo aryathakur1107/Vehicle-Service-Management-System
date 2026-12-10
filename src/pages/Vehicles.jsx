@@ -123,23 +123,43 @@ export default function Vehicles() {
 
   function validate() {
     const next = {};
+
     if (!formData.customer_id) {
       next.customer_id = 'Please select a vehicle owner.';
     }
-    const cleanReg = sanitizeRegNumber(formData.registration_number);
-    if (cleanReg.length < 4) {
-      next.registration_number = 'Enter a valid registration number (e.g. MH-12-AB-4582).';
+
+    // Remove spaces and hyphens before validating the registration number.
+    const cleanReg = sanitizeRegNumber(formData.registration_number)
+      .replace(/[\s-]/g, '')
+      .toUpperCase();
+
+    // Standard Indian registration: state + RTO + series + 4-digit number.
+    const standardRegistration = /^[A-Z]{2}[0-9]{1,2}[A-Z]{1,3}[0-9]{4}$/;
+
+    // Bharat Series registration: YYBH####XX.
+    const bharatRegistration = /^[0-9]{2}BH[0-9]{4}[A-Z]{1,2}$/;
+
+    if (
+      !standardRegistration.test(cleanReg) &&
+      !bharatRegistration.test(cleanReg)
+    ) {
+      next.registration_number =
+        'Enter a valid Indian registration number (e.g. KA03MN1234).';
     }
+
     if (formData.brand.trim().length < 2) {
       next.brand = 'Vehicle brand is required.';
     }
+
     if (formData.model.trim().length < 1) {
       next.model = 'Vehicle model is required.';
     }
+
     const year = Number(formData.manufacturing_year);
     if (!Number.isInteger(year) || year < 1950 || year > CURRENT_YEAR + 1) {
       next.manufacturing_year = `Enter a valid year between 1950 and ${CURRENT_YEAR + 1}.`;
     }
+
     setFormErrors(next);
     return Object.keys(next).length === 0;
   }
