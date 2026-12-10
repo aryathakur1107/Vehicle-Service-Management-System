@@ -1,3 +1,4 @@
+import './Services.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Eye, FilePlus2, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
@@ -394,7 +395,7 @@ export default function Services() {
   ];
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+    <div className="services-page">
       <div className="page-toolbar">
         <div className="page-toolbar-text">
           <h2>Service Job Cards ({filteredServices.length})</h2>
